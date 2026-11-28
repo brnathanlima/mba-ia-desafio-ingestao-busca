@@ -8,25 +8,28 @@ def main():
         return
 
     print("Faça sua pergunta:")
-    while True:
-        pergunta = input("PERGUNTA: ")
+    try:
+        while True:
+            pergunta = input("PERGUNTA: ")
 
-        pergunta = pergunta.strip()
+            pergunta = pergunta.strip()
 
-        if not pergunta:
-            print("Por favor, digite uma pergunta válida.")
-            continue
+            if not pergunta:
+                print("Por favor, digite uma pergunta válida.")
+                continue
 
-        if pergunta.lower() == "sair":
-            break
+            if pergunta.lower() == "sair":
+                break
 
-        try:
-            resposta = chain.invoke(pergunta)
-            print(f"RESPOSTA: {resposta}\n\n")
-        except Exception as e:
-            print(f"Erro ao processar a pergunta: {e}")
-            continue
-    
+            try:
+                resposta = chain.invoke(pergunta)
+                print(f"RESPOSTA: {resposta}\n")
+            except Exception as e:
+                print(f"Erro ao processar a pergunta: {e}")
+                continue
+    except (KeyboardInterrupt, EOFError):
+        print()
+
     print("Chat encerrado.")
 
 if __name__ == "__main__":
